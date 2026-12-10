@@ -1,0 +1,435 @@
+{
+ "id": "6fcb8b56-8232-4290-9b42-676373092edf",
+ "revision": 0,
+ "last_node_id": 17,
+ "last_link_id": 19,
+ "nodes": [
+  {
+   "id": 9,
+   "type": "LoadVideo",
+   "pos": [
+    -140,
+    400
+   ],
+   "size": [
+    460,
+    420
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.10.0",
+    "Node name for S&R": "LoadVideo"
+   },
+   "widgets_values": [
+    "seu_video.mp4",
+    "image"
+   ],
+   "title": "Seu vídeo"
+  },
+  {
+   "id": 11,
+   "type": "CreateVideo",
+   "pos": [
+    400,
+    860
+   ],
+   "size": [
+    460,
+    120
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 19
+    },
+    {
+     "name": "audio",
+     "shape": 7,
+     "type": "AUDIO",
+     "link": 16
+    },
+    {
+     "name": "fps",
+     "type": "FLOAT",
+     "widget": {
+      "name": "fps"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      15
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.10.0",
+    "Node name for S&R": "CreateVideo"
+   },
+   "widgets_values": [
+    48
+   ],
+   "title": "Montar vídeo (fps = 24 × multiplicador)"
+  },
+  {
+   "id": 10,
+   "type": "GetVideoComponents",
+   "pos": [
+    400,
+    400
+   ],
+   "size": [
+    460,
+    120
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 10
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": [
+      18
+     ]
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "links": [
+      16
+     ]
+    },
+    {
+     "name": "fps",
+     "type": "FLOAT",
+     "links": null
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.10.0",
+    "Node name for S&R": "GetVideoComponents"
+   },
+   "widgets_values": [],
+   "title": "Separar quadros e áudio"
+  },
+  {
+   "id": 12,
+   "type": "SaveVideo",
+   "pos": [
+    940,
+    400
+   ],
+   "size": [
+    720,
+    560
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 15
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.10.0"
+   },
+   "widgets_values": [
+    "cinai/finalizados/suave",
+    "auto",
+    "auto"
+   ],
+   "title": "Resultado (salvo em output/cinai/finalizados)"
+  },
+  {
+   "id": 13,
+   "type": "RIFE VFI",
+   "pos": [
+    400,
+    540
+   ],
+   "size": [
+    460,
+    300
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "frames",
+     "type": "IMAGE",
+     "link": 18
+    },
+    {
+     "name": "optional_interpolation_states",
+     "type": "INTERPOLATION_STATES",
+     "shape": 7,
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      19
+     ]
+    }
+   ],
+   "title": "Suavizar (RIFE)",
+   "properties": {
+    "Node name for S&R": "RIFE VFI"
+   },
+   "widgets_values": [
+    "rife49.pth",
+    10,
+    2,
+    true,
+    true,
+    1.0,
+    "float32",
+    false,
+    1
+   ]
+  },
+  {
+   "id": 14,
+   "type": "MarkdownNote",
+   "pos": [
+    -860,
+    0
+   ],
+   "size": [
+    640,
+    900
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "👋 COMECE AQUI",
+   "properties": {},
+   "widgets_values": [
+    "# 🎬 CinAI Studios\n## 05 · FINALIZAR · SUAVIZAR MOVIMENTO\n\n**O que faz:** cria quadros novos **entre** os quadros do vídeo. O H3 gera 24 quadros por segundo; com o multiplicador 2, vira **48 fps**, com movimento bem mais liso. O áudio é mantido.\n\n**Quando usar:** em cenas com movimento rápido (corrida, câmera tremendo) ou quando o vídeo parecer \"travadinho\".\n\n### Siga os passos verdes, da esquerda para a direita:\n1. **Suba o vídeo**\n2. **Ajuste o multiplicador**\n3. **Execute e baixe**\n\n**Próximo:** `06_FINALIZAR_qualidade_rapida` para aumentar a resolução.\n"
+   ],
+   "color": "#6b2550",
+   "bgcolor": "#2a1424"
+  },
+  {
+   "id": 15,
+   "type": "MarkdownNote",
+   "pos": [
+    -140,
+    0
+   ],
+   "size": [
+    460,
+    380
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "📌 Como usar",
+   "properties": {},
+   "widgets_values": [
+    "### Seu vídeo\nClique em **\"escolher arquivo para enviar\"** e suba o vídeo (o take que você gerou).\nOs vídeos do H3 ficam em `output/cinai/takes/`. Baixe pelo Jupyter e suba aqui, ou arraste do seu PC.\n"
+   ],
+   "color": "#1f4a37",
+   "bgcolor": "#16261f"
+  },
+  {
+   "id": 16,
+   "type": "MarkdownNote",
+   "pos": [
+    400,
+    0
+   ],
+   "size": [
+    460,
+    380
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "📌 Como usar",
+   "properties": {},
+   "widgets_values": [
+    "### Suavizar (RIFE)\n- **multiplier 2** → 24 fps vira **48 fps** (padrão)\n- **multiplier 3** → vira **72 fps**: mude também o **fps** do nó *Montar vídeo* para **72**\n\nNão mexa no resto. O modelo do RIFE baixa sozinho na primeira vez (poucos MB).\n"
+   ],
+   "color": "#1f4a37",
+   "bgcolor": "#16261f"
+  },
+  {
+   "id": 17,
+   "type": "MarkdownNote",
+   "pos": [
+    940,
+    0
+   ],
+   "size": [
+    720,
+    380
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "📌 Como usar",
+   "properties": {},
+   "widgets_values": [
+    "### Resultado\nClique em **Executar**. O vídeo fica em `output/cinai/finalizados/`."
+   ],
+   "color": "#1f4a37",
+   "bgcolor": "#16261f"
+  }
+ ],
+ "links": [
+  [
+   10,
+   9,
+   0,
+   10,
+   0,
+   "VIDEO"
+  ],
+  [
+   15,
+   11,
+   0,
+   12,
+   0,
+   "VIDEO"
+  ],
+  [
+   16,
+   10,
+   1,
+   11,
+   1,
+   "AUDIO"
+  ],
+  [
+   18,
+   10,
+   0,
+   13,
+   0,
+   "IMAGE"
+  ],
+  [
+   19,
+   13,
+   0,
+   11,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "PASSO 1 · SEU VÍDEO",
+   "bounding": [
+    -170,
+    -70,
+    520,
+    1080
+   ],
+   "color": "#2f6b4f",
+   "font_size": 26,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "PASSO 2 · SUAVIZAR",
+   "bounding": [
+    370,
+    -70,
+    520,
+    1080
+   ],
+   "color": "#2f6b4f",
+   "font_size": 26,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "PASSO 3 · RESULTADO",
+   "bounding": [
+    910,
+    -70,
+    780,
+    1080
+   ],
+   "color": "#2f6b4f",
+   "font_size": 26,
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "BEM-VINDO AO CINAI STUDIOS",
+   "bounding": [
+    -890,
+    -70,
+    700,
+    1080
+   ],
+   "color": "#8a2f62",
+   "font_size": 26,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.55,
+   "offset": [
+    900,
+    80
+   ]
+  }
+ },
+ "version": 0.4
+}

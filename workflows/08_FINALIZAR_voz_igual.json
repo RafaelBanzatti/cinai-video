@@ -1,0 +1,509 @@
+{
+ "id": "6fcb8b56-8232-4290-9b42-676373092edf",
+ "revision": 0,
+ "last_node_id": 19,
+ "last_link_id": 20,
+ "nodes": [
+  {
+   "id": 9,
+   "type": "LoadVideo",
+   "pos": [
+    400,
+    400
+   ],
+   "size": [
+    460,
+    420
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.10.0",
+    "Node name for S&R": "LoadVideo"
+   },
+   "widgets_values": [
+    "seu_video.mp4",
+    "image"
+   ],
+   "title": "Seu vídeo (o take)"
+  },
+  {
+   "id": 11,
+   "type": "CreateVideo",
+   "pos": [
+    940,
+    890
+   ],
+   "size": [
+    460,
+    120
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 18
+    },
+    {
+     "name": "audio",
+     "shape": 7,
+     "type": "AUDIO",
+     "link": 20
+    },
+    {
+     "name": "fps",
+     "type": "FLOAT",
+     "widget": {
+      "name": "fps"
+     },
+     "link": 12
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      15
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.10.0",
+    "Node name for S&R": "CreateVideo"
+   },
+   "widgets_values": [
+    30
+   ],
+   "title": "Montar vídeo com a voz nova"
+  },
+  {
+   "id": 10,
+   "type": "GetVideoComponents",
+   "pos": [
+    940,
+    400
+   ],
+   "size": [
+    460,
+    120
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 10
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": [
+      18
+     ]
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "links": [
+      19
+     ]
+    },
+    {
+     "name": "fps",
+     "type": "FLOAT",
+     "links": [
+      12
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.10.0",
+    "Node name for S&R": "GetVideoComponents"
+   },
+   "widgets_values": [],
+   "title": "Separar quadros e áudio"
+  },
+  {
+   "id": 12,
+   "type": "SaveVideo",
+   "pos": [
+    1480,
+    400
+   ],
+   "size": [
+    720,
+    560
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 15
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.10.0"
+   },
+   "widgets_values": [
+    "cinai/finalizados/voz",
+    "auto",
+    "auto"
+   ],
+   "title": "Resultado (salvo em output/cinai/finalizados)"
+  },
+  {
+   "id": 13,
+   "type": "SeedVCVoiceSwap",
+   "pos": [
+    940,
+    540
+   ],
+   "size": [
+    460,
+    330
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "link": 19
+    }
+   ],
+   "outputs": [
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "links": [
+      20
+     ]
+    }
+   ],
+   "title": "Trocar a voz (Seed-VC)",
+   "properties": {
+    "Node name for S&R": "SeedVCVoiceSwap"
+   },
+   "widgets_values": [
+    true,
+    "(none)",
+    true,
+    "speech",
+    "octave",
+    25,
+    0.5,
+    0,
+    "fixed",
+    ""
+   ]
+  },
+  {
+   "id": 14,
+   "type": "LoadAudio",
+   "pos": [
+    -140,
+    400
+   ],
+   "size": [
+    460,
+    200
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "AUDIO",
+     "type": "AUDIO",
+     "links": null
+    }
+   ],
+   "title": "Suba aqui a amostra de voz",
+   "properties": {
+    "Node name for S&R": "LoadAudio"
+   },
+   "widgets_values": [
+    "cinai_voz_personagem.wav",
+    null,
+    null
+   ]
+  },
+  {
+   "id": 15,
+   "type": "MarkdownNote",
+   "pos": [
+    -860,
+    0
+   ],
+   "size": [
+    640,
+    900
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "👋 COMECE AQUI",
+   "properties": {},
+   "widgets_values": [
+    "# 🎬 CinAI Studios\n## 08 · FINALIZAR · VOZ IGUAL EM TODOS OS TAKES\n\n**O problema:** o H3 cria uma voz nova a cada take, então o personagem pode mudar de voz no meio do filme.\n\n**A solução:** este workflow troca a voz do take pela voz de uma **amostra** (5 a 25 s de fala limpa). Música e sons de fundo são mantidos.\n\n**Dica:** escolha o take em que a voz ficou melhor, corte 10 s só de fala e use como amostra em todos os outros takes.\n\n⚠️ Use só vozes que você tem direito de usar.\n\n### Siga os passos verdes, da esquerda para a direita:\n1. **Suba a amostra de voz**\n2. **Suba o take**\n3. **Execute e baixe**\n\n**Próximo:** `09_PRONTO`.\n"
+   ],
+   "color": "#6b2550",
+   "bgcolor": "#2a1424"
+  },
+  {
+   "id": 16,
+   "type": "MarkdownNote",
+   "pos": [
+    -140,
+    0
+   ],
+   "size": [
+    460,
+    380
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "📌 Como usar",
+   "properties": {},
+   "widgets_values": [
+    "### Amostra de voz\n1. Clique em **\"escolher arquivo para enviar\"** e suba a amostra (.wav ou .mp3, 5 a 25 s de fala limpa).\n2. Aperte **R** no teclado.\n3. No nó **Trocar a voz**, escolha o arquivo em **voice_sample**.\n\nEste nó só serve para enviar o arquivo.\n"
+   ],
+   "color": "#1f4a37",
+   "bgcolor": "#16261f"
+  },
+  {
+   "id": 17,
+   "type": "MarkdownNote",
+   "pos": [
+    400,
+    0
+   ],
+   "size": [
+    460,
+    380
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "📌 Como usar",
+   "properties": {},
+   "widgets_values": [
+    "### Seu vídeo\nClique em **\"escolher arquivo para enviar\"** e suba o vídeo (o take que você gerou).\nOs vídeos do H3 ficam em `output/cinai/takes/`. Baixe pelo Jupyter e suba aqui, ou arraste do seu PC.\n"
+   ],
+   "color": "#1f4a37",
+   "bgcolor": "#16261f"
+  },
+  {
+   "id": 18,
+   "type": "MarkdownNote",
+   "pos": [
+    940,
+    0
+   ],
+   "size": [
+    460,
+    380
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "📌 Como usar",
+   "properties": {},
+   "widgets_values": [
+    "### Trocar a voz\n- **voice_sample:** a amostra que você subiu\n- **keep_background:** `true` mantém música e sons\n- **mode:** `speech` fala · `singing` canto\n- **cfg:** mais alto = mais parecido com a amostra (0.5 a 0.7)\n\nOs modelos baixam sozinhos na primeira vez (~3 GB).\n"
+   ],
+   "color": "#1f4a37",
+   "bgcolor": "#16261f"
+  },
+  {
+   "id": 19,
+   "type": "MarkdownNote",
+   "pos": [
+    1480,
+    0
+   ],
+   "size": [
+    720,
+    380
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "📌 Como usar",
+   "properties": {},
+   "widgets_values": [
+    "### Resultado\nClique em **Executar**. O vídeo fica em `output/cinai/finalizados/`."
+   ],
+   "color": "#1f4a37",
+   "bgcolor": "#16261f"
+  }
+ ],
+ "links": [
+  [
+   10,
+   9,
+   0,
+   10,
+   0,
+   "VIDEO"
+  ],
+  [
+   12,
+   10,
+   2,
+   11,
+   2,
+   "FLOAT"
+  ],
+  [
+   15,
+   11,
+   0,
+   12,
+   0,
+   "VIDEO"
+  ],
+  [
+   18,
+   10,
+   0,
+   11,
+   0,
+   "IMAGE"
+  ],
+  [
+   19,
+   10,
+   1,
+   13,
+   0,
+   "AUDIO"
+  ],
+  [
+   20,
+   13,
+   0,
+   11,
+   1,
+   "AUDIO"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "PASSO 1 · AMOSTRA DE VOZ",
+   "bounding": [
+    -170,
+    -70,
+    520,
+    1110
+   ],
+   "color": "#2f6b4f",
+   "font_size": 26,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "PASSO 2 · SEU TAKE",
+   "bounding": [
+    370,
+    -70,
+    520,
+    1110
+   ],
+   "color": "#2f6b4f",
+   "font_size": 26,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "PASSO 3 · TROCAR A VOZ",
+   "bounding": [
+    910,
+    -70,
+    520,
+    1110
+   ],
+   "color": "#2f6b4f",
+   "font_size": 26,
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "PASSO 4 · RESULTADO",
+   "bounding": [
+    1450,
+    -70,
+    780,
+    1110
+   ],
+   "color": "#2f6b4f",
+   "font_size": 26,
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "BEM-VINDO AO CINAI STUDIOS",
+   "bounding": [
+    -890,
+    -70,
+    700,
+    1110
+   ],
+   "color": "#8a2f62",
+   "font_size": 26,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.55,
+   "offset": [
+    900,
+    80
+   ]
+  }
+ },
+ "version": 0.4
+}

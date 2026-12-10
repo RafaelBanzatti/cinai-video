@@ -1,0 +1,155 @@
+{
+ "last_node_id": 4,
+ "last_link_id": 0,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "MarkdownNote",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    760,
+    700
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "👋 Bem-vindo",
+   "properties": {},
+   "widgets_values": [
+    "# 🎬 CinAI Studios\n## Template de VÍDEO\n\nAqui as imagens do seu filme **ganham vida**: movimento, som ambiente e **fala em português**, com o MiniMax H3.\n\n**De onde vêm as imagens?** Do template **CinAI Imagem** (workflows 01 e 02).\n\n**Como abrir um workflow:** menu **Workflows** (à esquerda) → clique no nome.\n**Como rodar:** ajuste os passos verdes e clique em **Executar**.\n**Onde ficam os vídeos:** `output/cinai/takes/` e `output/cinai/finalizados/` (baixe pelo Jupyter).\n\n**Primeira vez no pod?** Os modelos baixam sozinhos (~80 GB). Acompanhe em `download.log` no Jupyter. Quando aparecer `DOWNLOADS FINALIZADOS`, aperte **R** aqui no ComfyUI.\n"
+   ],
+   "color": "#6b2550",
+   "bgcolor": "#2a1424"
+  },
+  {
+   "id": 2,
+   "type": "MarkdownNote",
+   "pos": [
+    840,
+    0
+   ],
+   "size": [
+    900,
+    700
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "🗺️ Trilha",
+   "properties": {},
+   "widgets_values": [
+    "## 🗺️ A trilha do vídeo (de cima para baixo)\n\n| # | Workflow | Para que serve |\n|---|---|---|\n| 01 | **ANIMAR início e fim** | **O principal.** Imagem de início + imagem de fim → vídeo com som e fala |\n| 02 | ANIMAR imagem para vídeo | Só a imagem de início; a IA decide o final |\n| 03 | EXTRA texto para vídeo | Sem imagem, só o texto |\n| 04 | EXTRA personagem em cena nova | Usa a foto do personagem como referência |\n| 05 | FINALIZAR suavizar movimento | 24 → 48 fps, movimento mais liso |\n| 06 | FINALIZAR qualidade rápida | Aumenta a resolução 2× em minutos |\n| 07 | FINALIZAR qualidade máxima | SeedVR2, estilo Topaz (opcional) |\n| 08 | FINALIZAR voz igual | Mesma voz do personagem em todos os takes |\n| 09 | **PRONTO** | Checklist do filme |\n\n### O caminho de um take\nTemplate **CinAI Imagem** (início + fim) → **01** → (05) → **06** → (08)\n\n### O segredo para um filme inteiro\nA **imagem de fim** de um take vira a **imagem de início** do próximo.\n"
+   ],
+   "color": "#1f4a37",
+   "bgcolor": "#16261f"
+  },
+  {
+   "id": 3,
+   "type": "MarkdownNote",
+   "pos": [
+    0,
+    780
+   ],
+   "size": [
+    760,
+    420
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "🎨 Cores",
+   "properties": {},
+   "widgets_values": [
+    "## 🎨 Como ler a tela\n- 🟩 **Verde** = os passos que você mexe\n- 🟪 **Rosa** = boas-vindas e explicação\n- 🟦 **Roxo** = consulta (receitas, instalação)\n- ⬛ **Cinza** = motor, não precisa mexer\n- **Nó roxo/apagado** = desligado (Ctrl+B liga e desliga)\n\n**Atalhos:** rodinha do mouse = zoom · espaço + arrastar = mover a tela · **.** (ponto) = ver tudo\n"
+   ],
+   "color": "#3a3a40",
+   "bgcolor": "#1e1e22"
+  },
+  {
+   "id": 4,
+   "type": "MarkdownNote",
+   "pos": [
+    840,
+    780
+   ],
+   "size": [
+    900,
+    900
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "🎨 Receitas de LoRA",
+   "properties": {},
+   "widgets_values": [
+    "## 🎨 Receitas de LoRA para vídeo (o que ligar e o que escrever)\n\nLigar/desligar: clique na LoRA e aperte **Ctrl+B** (roxa = desligada).\nTrocar a LoRA de uma vaga: clique no nome do arquivo e escolha outra da lista.\n\n| Quero... | LoRA | Força | Escreva no prompt |\n|---|---|---|---|\n| **Primeira pessoa calma** (explorando) | `camera/oculos_h3_v1` | 0.6 | comece com `povsint` |\n| **Primeira pessoa correndo** (celular de amigo) | `camera/friends-pov-h3_h3-v1` | 0.8 (testar) | 1ª frase: `Live-action in the celsint style,` |\n| **Cinema dramático** (rosto, emoção) | `estilo/h3_cinematic_v2` | 0.85 | não precisa |\n| **Cor de cinema** | `estilo/cinemagrade_style_h3_ep50` | 1.0 | comece com `cinemagradestyle` |\n| **Terror** | `estilo/ObsidianNightmare-LucidTrauma-H3` | 1.0 | não precisa |\n| **Anime anos 90** | `estilo/GOLDENBOY_H3_V3-step00004500` | 1.0 | `retro 90s 2d anime style, golden boy style,` |\n| **Rosto e pele reais** | `qualidade/h3-realism-people-t2v-i2v-r2v` | 0.8 | comece com `r34l1sm,` |\n| **Menos erros de movimento** | `qualidade/H3-Licon-VBVR-I2V` | 1.0 | não precisa |\n\n**Combos prontos**\n- **Found footage (canal de terror):** Câmera (óculos 0.6 ou Friend's POV 0.8) + Terror 1.0\n- **Cena dramática:** Cinematic V2 0.85 + Rosto e pele reais 0.6\n\n**Regras de ouro**\n- Comece com **no máximo 2 LoRAs** ligadas.\n- Somou mais de **2.0** de força? O vídeo começa a \"derreter\". Abaixe.\n- O estilo vem principalmente da **sua imagem**. A LoRA de vídeo segura o estilo enquanto a cena se mexe.\n- Desenho ou anime: não ligue *Rosto e pele reais*.\n"
+   ],
+   "color": "#3b2d6e",
+   "bgcolor": "#1c1733"
+  }
+ ],
+ "links": [],
+ "groups": [
+  {
+   "id": 1,
+   "title": "BEM-VINDO AO CINAI STUDIOS · VÍDEO",
+   "bounding": [
+    -30,
+    -70,
+    820,
+    1300
+   ],
+   "color": "#8a2f62",
+   "font_size": 26,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "COMECE PELO 01",
+   "bounding": [
+    810,
+    -70,
+    960,
+    800
+   ],
+   "color": "#2f6b4f",
+   "font_size": 26,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "CONSULTA",
+   "bounding": [
+    810,
+    710,
+    960,
+    1000
+   ],
+   "color": "#4b3a8c",
+   "font_size": 26,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.6,
+   "offset": [
+    80,
+    80
+   ]
+  }
+ },
+ "version": 0.4
+}

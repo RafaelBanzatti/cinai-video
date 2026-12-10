@@ -1,0 +1,57 @@
+{
+ "last_node_id": 1,
+ "last_link_id": 0,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "MarkdownNote",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    900,
+    900
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "✅ Pronto",
+   "properties": {},
+   "widgets_values": [
+    "# ✅ 09 · PRONTO\n\n## Checklist de cada take\n- [ ] Imagem de início e de fim com o **mesmo personagem e estilo**\n- [ ] Testado com **TURBO true**, versão final com **TURBO false** e a mesma seed\n- [ ] **megapixels 0.98** na versão final\n- [ ] (Opcional) **05** suavizar · **06** qualidade · **08** voz igual\n\n## Juntar o filme\nBaixe os takes de `output/cinai/finalizados/` (ou `takes/`) pelo Jupyter e junte na ordem no **aplicativo CinAI Storyboard** ou no **CapCut**.\n\n## Legendas e música\nNo **CapCut**: legenda automática em português, música e título.\n\n## Publicar\n- **YouTube:** 16:9, 1080p ou mais\n- **Reels / TikTok / Shorts:** 9:16 (gere as imagens já em 9:16)\n\n⚠️ **Licença do MiniMax H3:** leia antes de monetizar fora do Brasil (EUA, União Europeia, Reino Unido e Coreia do Sul pedem licença comercial).\n"
+   ],
+   "color": "#1f4a37",
+   "bgcolor": "#16261f"
+  }
+ ],
+ "links": [],
+ "groups": [
+  {
+   "id": 1,
+   "title": "PRONTO · checklist do filme",
+   "bounding": [
+    -30,
+    -70,
+    960,
+    1000
+   ],
+   "color": "#2f6b4f",
+   "font_size": 26,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.6,
+   "offset": [
+    80,
+    80
+   ]
+  }
+ },
+ "version": 0.4
+}
