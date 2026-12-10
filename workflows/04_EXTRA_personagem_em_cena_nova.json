@@ -1,8 +1,8 @@
 {
  "id": "e3f2b845-8f2c-4b5a-9caf-eac1029d3e7e",
  "revision": 0,
- "last_node_id": 161,
- "last_link_id": 296,
+ "last_node_id": 162,
+ "last_link_id": 298,
  "nodes": [
   {
    "id": 92,
@@ -94,7 +94,7 @@
    "type": "VAELoader",
    "pos": [
     -860,
-    1690
+    1810
    ],
    "size": [
     300,
@@ -138,7 +138,7 @@
    "type": "VAELoader",
    "pos": [
     -540,
-    1690
+    1810
    ],
    "size": [
     300,
@@ -182,7 +182,7 @@
    "type": "VAEDecodeAudio",
    "pos": [
     -220,
-    1690
+    1810
    ],
    "size": [
     300,
@@ -225,7 +225,7 @@
    "type": "VAEDecode",
    "pos": [
     100,
-    1690
+    1810
    ],
    "size": [
     300,
@@ -253,7 +253,8 @@
      "name": "IMAGE",
      "type": "IMAGE",
      "links": [
-      258
+      258,
+      297
      ]
     }
    ],
@@ -268,7 +269,7 @@
    "type": "KSamplerSelect",
    "pos": [
     -860,
-    1790
+    1910
    ],
    "size": [
     300,
@@ -304,7 +305,7 @@
    "type": "BasicScheduler",
    "pos": [
     -540,
-    1790
+    1910
    ],
    "size": [
     300,
@@ -358,7 +359,7 @@
    "type": "SamplerCustomAdvanced",
    "pos": [
     -220,
-    1790
+    1910
    ],
    "size": [
     300,
@@ -420,7 +421,7 @@
    "type": "BasicGuider",
    "pos": [
     100,
-    1790
+    1910
    ],
    "size": [
     300,
@@ -461,7 +462,7 @@
    "type": "UNETLoader",
    "pos": [
     -860,
-    1960
+    2080
    ],
    "size": [
     300,
@@ -506,7 +507,7 @@
    "type": "CLIPLoader",
    "pos": [
     -540,
-    1960
+    2080
    ],
    "size": [
     300,
@@ -588,7 +589,7 @@
    "type": "CreateVideo",
    "pos": [
     -220,
-    1960
+    2080
    ],
    "size": [
     300,
@@ -638,7 +639,7 @@
    "type": "ComfyMathExpression",
    "pos": [
     100,
-    1960
+    2080
    ],
    "size": [
     300,
@@ -736,7 +737,7 @@
    "type": "MiniMaxH3ReferenceToVideo",
    "pos": [
     -860,
-    2110
+    2230
    ],
    "size": [
     300,
@@ -1021,7 +1022,7 @@
    "type": "ComfySwitchNode",
    "pos": [
     -540,
-    2110
+    2230
    ],
    "size": [
     300,
@@ -1077,7 +1078,7 @@
    "type": "ComfySwitchNode",
    "pos": [
     -220,
-    2110
+    2230
    ],
    "size": [
     300,
@@ -1133,7 +1134,7 @@
    "type": "PrimitiveInt",
    "pos": [
     100,
-    2110
+    2230
    ],
    "size": [
     300,
@@ -1172,7 +1173,7 @@
    "type": "PrimitiveInt",
    "pos": [
     -860,
-    2360
+    2480
    ],
    "size": [
     300,
@@ -1211,7 +1212,7 @@
    "type": "LoraLoaderModelOnly",
    "pos": [
     -540,
-    2360
+    2480
    ],
    "size": [
     300,
@@ -1394,7 +1395,7 @@
    "flags": {},
    "order": 0,
    "mode": 4,
-   "title": "LoRA · CÂMERA · primeira pessoa",
+   "title": "LoRA · CÂMERA · primeira pessoa (Male POV)",
    "inputs": [
     {
      "localized_name": "model",
@@ -1417,8 +1418,8 @@
     "Node name for S&R": "LoraLoaderModelOnly"
    },
    "widgets_values": [
-    "camera/oculos_h3_v1.safetensors",
-    0.6
+    "camera/MMH3-MPOV.safetensors",
+    0.7
    ],
    "color": "#223",
    "bgcolor": "#335"
@@ -1512,7 +1513,76 @@
    "bgcolor": "#335"
   },
   {
+   "id": 152,
+   "type": "ImageFromBatch",
+   "pos": [
+    -220,
+    2480
+   ],
+   "size": [
+    300,
+    100
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "title": "Pegar o último quadro",
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 297
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      298
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageFromBatch"
+   },
+   "widgets_values": [
+    4095,
+    1
+   ]
+  },
+  {
    "id": 153,
+   "type": "SaveImage",
+   "pos": [
+    2160,
+    1070
+   ],
+   "size": [
+    760,
+    460
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "title": "ÚLTIMO QUADRO → início do próximo take",
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 298
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "cinai/ultimo_quadro/quadro"
+   ]
+  },
+  {
+   "id": 154,
    "type": "MarkdownNote",
    "pos": [
     -860,
@@ -1536,7 +1606,7 @@
    "bgcolor": "#2a1424"
   },
   {
-   "id": 154,
+   "id": 155,
    "type": "MarkdownNote",
    "pos": [
     -140,
@@ -1560,7 +1630,7 @@
    "bgcolor": "#16261f"
   },
   {
-   "id": 155,
+   "id": 156,
    "type": "MarkdownNote",
    "pos": [
     400,
@@ -1578,13 +1648,13 @@
    "title": "📌 Como usar",
    "properties": {},
    "widgets_values": [
-    "### Como escrever o prompt do vídeo\nEscreva em **inglês**. A **fala** pode ser em português, entre aspas:\n`She whispers in Brazilian Portuguese: \"Tem alguém aí?\"`\n\n**Ordem que funciona:**\n1. **Gatilho/estilo** da LoRA, se tiver (veja as receitas)\n2. **O que acontece**, do começo até o fim da cena\n3. **Câmera** (handheld, slow push-in, static, tracking)\n4. `Audio:` sons do ambiente + fala\n\nUse `<Picture 1>` para falar da imagem que você subiu.\n\n⚠️ As LoRAs do curso foram feitas para o modo **início e fim**. Aqui elas podem não funcionar: teste."
+    "### Como escrever o prompt do vídeo\nEscreva em **inglês**. A **fala** pode ser em português, entre aspas:\n`She whispers in Brazilian Portuguese: \"Tem alguém aí?\"`\n\n**Ordem que funciona:**\n1. **Gatilho/estilo** da LoRA, se tiver (veja as receitas)\n2. **O que acontece**, do começo até o fim da cena\n3. **Câmera** (handheld, slow push-in, static, tracking)\n4. `Audio:` sons do ambiente + fala\n\nUse `<Picture 1>` para falar da imagem que você subiu.\n\n⚠️ Aqui a LoRA certa de primeira pessoa é a **Male POV** (`MMH3-MPOV`), feita para referência. As outras LoRAs do curso foram feitas para o modo início e fim e podem não funcionar aqui."
    ],
    "color": "#1f4a37",
    "bgcolor": "#16261f"
   },
   {
-   "id": 156,
+   "id": 157,
    "type": "MarkdownNote",
    "pos": [
     1120,
@@ -1608,7 +1678,7 @@
    "bgcolor": "#16261f"
   },
   {
-   "id": 157,
+   "id": 158,
    "type": "MarkdownNote",
    "pos": [
     1640,
@@ -1632,7 +1702,7 @@
    "bgcolor": "#16261f"
   },
   {
-   "id": 158,
+   "id": 159,
    "type": "MarkdownNote",
    "pos": [
     2160,
@@ -1650,17 +1720,17 @@
    "title": "📌 Como usar",
    "properties": {},
    "widgets_values": [
-    "### Resultado\nClique em **Executar** (botão azul lá em cima).\nO vídeo aparece aqui e é salvo em `output/cinai/takes/`.\n\n**Economize GPU:**\n1. Teste com TURBO `true` até gostar\n2. Anote a **seed**\n3. TURBO `false`, mesma seed, megapixels 0.98\n\n**Próximo take:** a imagem de **fim** deste take vira a de **início** do próximo.\n"
+    "### Resultado\nClique em **Executar** (botão azul lá em cima).\nO vídeo aparece aqui e é salvo em `output/cinai/takes/`.\n\n**Economize GPU:**\n1. Teste com TURBO `true` até gostar\n2. Anote a **seed**\n3. TURBO `false`, mesma seed, megapixels 0.98\n\n**Próximo take:** a imagem de **fim** deste take vira a de **início** do próximo.\nSem imagem de fim? Use o **ÚLTIMO QUADRO** (salvo em `output/cinai/ultimo_quadro/`) como início do próximo take.\n💡 A cada 3 ou 4 takes encadeados, gere uma imagem nova no CinAI Imagem: cópia da cópia perde qualidade.\n"
    ],
    "color": "#1f4a37",
    "bgcolor": "#16261f"
   },
   {
-   "id": 159,
+   "id": 160,
    "type": "MarkdownNote",
    "pos": [
     -860,
-    1560
+    1680
    ],
    "size": [
     640,
@@ -1680,11 +1750,11 @@
    "bgcolor": "#1e1e22"
   },
   {
-   "id": 160,
+   "id": 161,
    "type": "MarkdownNote",
    "pos": [
     510,
-    1560
+    1680
    ],
    "size": [
     900,
@@ -1698,17 +1768,17 @@
    "title": "🎨 Receitas de LoRA",
    "properties": {},
    "widgets_values": [
-    "## 🎨 Receitas de LoRA para vídeo (o que ligar e o que escrever)\n\nLigar/desligar: clique na LoRA e aperte **Ctrl+B** (roxa = desligada).\nTrocar a LoRA de uma vaga: clique no nome do arquivo e escolha outra da lista.\n\n| Quero... | LoRA | Força | Escreva no prompt |\n|---|---|---|---|\n| **Primeira pessoa calma** (explorando) | `camera/oculos_h3_v1` | 0.6 | comece com `povsint` |\n| **Primeira pessoa correndo** (celular de amigo) | `camera/friends-pov-h3_h3-v1` | 0.8 (testar) | 1ª frase: `Live-action in the celsint style,` |\n| **Cinema dramático** (rosto, emoção) | `estilo/h3_cinematic_v2` | 0.85 | não precisa |\n| **Cor de cinema** | `estilo/cinemagrade_style_h3_ep50` | 1.0 | comece com `cinemagradestyle` |\n| **Terror** | `estilo/ObsidianNightmare-LucidTrauma-H3` | 1.0 | não precisa |\n| **Anime anos 90** | `estilo/GOLDENBOY_H3_V3-step00004500` | 1.0 | `retro 90s 2d anime style, golden boy style,` |\n| **Rosto e pele reais** | `qualidade/h3-realism-people-t2v-i2v-r2v` | 0.8 | comece com `r34l1sm,` |\n| **Menos erros de movimento** | `qualidade/H3-Licon-VBVR-I2V` | 1.0 | não precisa |\n\n**Combos prontos**\n- **Found footage (canal de terror):** Câmera (óculos 0.6 ou Friend's POV 0.8) + Terror 1.0\n- **Cena dramática:** Cinematic V2 0.85 + Rosto e pele reais 0.6\n\n**Regras de ouro**\n- Comece com **no máximo 2 LoRAs** ligadas.\n- Somou mais de **2.0** de força? O vídeo começa a \"derreter\". Abaixe.\n- O estilo vem principalmente da **sua imagem**. A LoRA de vídeo segura o estilo enquanto a cena se mexe.\n- Desenho ou anime: não ligue *Rosto e pele reais*.\n"
+    "## 🎨 Receitas de LoRA para vídeo (o que ligar e o que escrever)\n\nLigar/desligar: clique na LoRA e aperte **Ctrl+B** (roxa = desligada).\nTrocar a LoRA de uma vaga: clique no nome do arquivo e escolha outra da lista.\n\n| Quero... | LoRA | Força | Escreva no prompt |\n|---|---|---|---|\n| **Primeira pessoa calma** (explorando) | `camera/oculos_h3_v1` | 0.6 | comece com `povsint` |\n| **Primeira pessoa correndo** (celular de amigo) | `camera/friends-pov-h3_h3-v1` | 0.8 (testar) | 1ª frase: `Live-action in the celsint style,` |\n| **Primeira pessoa com mãos** (só no **workflow 04**, referência) | `camera/MMH3-MPOV` | 0.7 | comece com `mpov, first-person perspective pov video,` escreva em \"eu\" (I, my) e termine com o ângulo + o que aparece do corpo: `eye level, only my hands are visible` |\n| **Cinema dramático** (rosto, emoção) | `estilo/h3_cinematic_v2` | 0.85 | não precisa |\n| **Cor de cinema** | `estilo/cinemagrade_style_h3_ep50` | 1.0 | comece com `cinemagradestyle` |\n| **Terror** | `estilo/ObsidianNightmare-LucidTrauma-H3` | 1.0 | não precisa |\n| **Anime anos 90** | `estilo/GOLDENBOY_H3_V3-step00004500` | 1.0 | `retro 90s 2d anime style, golden boy style,` |\n| **Rosto e pele reais** | `qualidade/h3-realism-people-t2v-i2v-r2v` | 0.8 | comece com `r34l1sm,` |\n| **Menos erros de movimento** | `qualidade/H3-Licon-VBVR-I2V` | 1.0 | não precisa |\n\n**Combos prontos**\n- **Found footage (canal de terror):** Câmera (óculos 0.6 ou Friend's POV 0.8) + Terror 1.0\n- **Cena dramática:** Cinematic V2 0.85 + Rosto e pele reais 0.6\n\n**Regras de ouro**\n- Comece com **no máximo 2 LoRAs** ligadas.\n- Somou mais de **2.0** de força? O vídeo começa a \"derreter\". Abaixe.\n- O estilo vem principalmente da **sua imagem**. A LoRA de vídeo segura o estilo enquanto a cena se mexe.\n- Desenho ou anime: não ligue *Rosto e pele reais*.\n"
    ],
    "color": "#3b2d6e",
    "bgcolor": "#1c1733"
   },
   {
-   "id": 161,
+   "id": 162,
    "type": "MarkdownNote",
    "pos": [
     1490,
-    1560
+    1680
    ],
    "size": [
     760,
@@ -2032,6 +2102,22 @@
    151,
    0,
    "MODEL"
+  ],
+  [
+   297,
+   122,
+   0,
+   152,
+   0,
+   "IMAGE"
+  ],
+  [
+   298,
+   152,
+   0,
+   153,
+   0,
+   "IMAGE"
   ]
  ],
  "groups": [
@@ -2042,7 +2128,7 @@
     -170,
     -70,
     520,
-    1510
+    1630
    ],
    "color": "#2f6b4f",
    "font_size": 26,
@@ -2055,7 +2141,7 @@
     370,
     -70,
     700,
-    1510
+    1630
    ],
    "color": "#2f6b4f",
    "font_size": 26,
@@ -2068,7 +2154,7 @@
     1090,
     -70,
     500,
-    1510
+    1630
    ],
    "color": "#2f6b4f",
    "font_size": 26,
@@ -2081,7 +2167,7 @@
     1610,
     -70,
     500,
-    1510
+    1630
    ],
    "color": "#2f6b4f",
    "font_size": 26,
@@ -2094,7 +2180,7 @@
     2130,
     -70,
     820,
-    1510
+    1630
    ],
    "color": "#2f6b4f",
    "font_size": 26,
@@ -2107,7 +2193,7 @@
     -890,
     -70,
     700,
-    1510
+    1630
    ],
    "color": "#8a2f62",
    "font_size": 26,
@@ -2118,7 +2204,7 @@
    "title": "MOTOR DO H3 · não mexer",
    "bounding": [
     -890,
-    1490,
+    1610,
     1320,
     1000
    ],
@@ -2131,7 +2217,7 @@
    "title": "CONSULTA · receitas de LoRA e instalação no seu PC",
    "bounding": [
     480,
-    1490,
+    1610,
     1800,
     1000
    ],

@@ -47,6 +47,7 @@ dl "$CINAI/qualidade/h3-realism-people-t2v-i2v-r2v.safetensors"   $M/loras/quali
 dl "$CINAI/qualidade/H3-Licon-VBVR-I2V.safetensors"                $M/loras/qualidade
 dl "$CINAI/camera/oculos_h3_v1.safetensors"                        $M/loras/camera
 dl "$CINAI/camera/friends-pov-h3_h3-v1.safetensors"                $M/loras/camera
+dl "$CINAI/camera/MMH3-MPOV.safetensors"                           $M/loras/camera
 dl "$CINAI/estilo/cinemagrade_style_h3_ep50.safetensors"           $M/loras/estilo
 dl "$CINAI/estilo/h3_cinematic_v2.safetensors"                     $M/loras/estilo
 dl "$CINAI/estilo/GOLDENBOY_H3_V3-step00004500.safetensors"        $M/loras/estilo
